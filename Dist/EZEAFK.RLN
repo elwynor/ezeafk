@@ -100,4 +100,11 @@
         This is also the first version natively compiled for Major BBS v10.
         
         It's open sourced and available on elwynor github.
-        
+
+                Release Notes for AFK Version 1.5 (EZEAFK)
+                ------------------------------------------
+        The module has returned to the EzSoft "EZE" tag. It was
+        previously distributed as ELWAFK. A Worldgroup 2 DOS build
+        has been added.
+        When upgrading, remove ELWAFK.DLL, ELWAFK.MDF, ELWAFK.MSG and
+        ELWAFK.MCV, and copy any settings you changed into EZEAFK.MSG.

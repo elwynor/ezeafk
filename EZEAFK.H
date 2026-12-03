@@ -1,4 +1,4 @@
-/*  Message-number definitions derived from "ELWAFK.MSG"  */
+/*  Message-number definitions derived from "EZEAFK.MSG"  */
 
 #define AFKKEY      1
 #define AFKSTR      3

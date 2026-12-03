@@ -1,4 +1,4 @@
-LEVEL3 {Elwynor Technologies: AFK}
+LEVEL3 {EzSoft: AFK}
 
  This is the key users need to have to be able to use
  the AFK module.
@@ -6,7 +6,7 @@ LEVEL3 {Elwynor Technologies: AFK}
 AFKKEY {NORMAL} S 15 Key to use AFK
 
 
-LEVEL4 {Elwynor Technologies: AFK}
+LEVEL4 {EzSoft: AFK}
 
  This is the string users type to use AFK. It
  toggles their setting showing that they are away from
@@ -65,14 +65,14 @@ AFKLOC {Away From Keyboard} S 24 User's location while AFK
 SETBUSY {Set users "Busy" while they are AFK? YES} B
 
 
-LEVEL6 {Elwynor Technologies: AFK}
+LEVEL6 {EzSoft: AFK}
 
  This message is displayed to users at log-on so they will
  know how to use AFK.
 
 AFKALT {[0m
 [1mAFK v%s.
-[32mCopyright (C) 2024 Elwynor Technologies. All rights reserved.
+[32mCopyright (C) 2024-2026 Elwynor Technologies. All rights reserved.
 Type [33m%s ? [32mfor help on usage.
 } T Log-on Message to users
 

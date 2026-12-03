@@ -1,18 +1,20 @@
-; ELWAFK.MDF
+; EZEAFK.MDF
 
 Module Name: AFK
 
 Developer: Elwynor Technologies
+
+Original Developer: EzSoft
 
 Requires:
 Replaces:
 
 Install:
 
-Online user manual: ELWAFK.USR
+Online user manual: EZEAFK.USR
 
-DLLs: ELWAFK
-MSGs: ELWAFK
+DLLs: EZEAFK
+MSGs: EZEAFK
 
 Btrieve files:     0
 

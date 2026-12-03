@@ -1,6 +1,6 @@
 /*****************************************************************************
  *                                                                           *
- *       ELWAFK.C - Allows users to notify others when they are away from    *
+ *       EZEAFK.C - Allows users to notify others when they are away from    *
  *                  the keyboard and when they return using global commands. *
  *                                                                           *
  * Developed 08/04/95 by 'Easy Ed' Erdman.   Major BBS developer code 'EZE'. *
@@ -20,9 +20,12 @@
  *                 and teleconference actions                                *
  *                 6/13/2024 - Version 1.5                                   *
  *                 WG3.2 version and new MBBS V10 version open sourced       *
+ *                 12/3/2026 - Version 1.5                                   *
+ *                 Rename back to "EZE" ISV tag by Rick Hadsall              *
+ *                 Worldgroup 2 DOS build added                              *
  *                                                                           *
  *       Copyright (C) 1995 by EzSoft. All rights reserved.                  *
- *       Copyright (C) 2004-2024 Elwynor Technologies. All Rights Reserved.  *
+ *       Copyright (C) 2004-2026 Elwynor Technologies. All Rights Reserved.  *
  *                                                                           *
  * This program is free software: you can redistribute it and/or modify      * 
  * it under the terms of the GNU Affero General Public License as published  *
@@ -37,39 +40,17 @@
  * You should have received a copy of the GNU Affero General Public License  *
  * along with this program. If not, see <https://www.gnu.org/licenses/>.     *
  *                                                                           *
- * Additional Terms for Contributors:                                        *
- * 1. By contributing to this project, you agree to assign all right, title, *
- *    and interest, including all copyrights, in and to your contributions   *
- *    to Rick Hadsall and Elwynor Technologies.                              *
- * 2. You grant Rick Hadsall and Elwynor Technologies a non-exclusive,       *
- *    royalty-free, worldwide license to use, reproduce, prepare derivative  *
- *    works of, publicly display, publicly perform, sublicense, and          *
- *    distribute your contributions                                          *
- * 3. You represent that you have the legal right to make your contributions *
- *    and that the contributions do not infringe any third-party rights.     *
- * 4. Rick Hadsall and Elwynor Technologies are not obligated to incorporate *
- *    any contributions into the project.                                    *
- * 5. This project is licensed under the AGPL v3, and any derivative works   *
- *    must also be licensed under the AGPL v3.                               *
- * 6. If you create an entirely new project (a fork) based on this work, it  *
- *    must also be licensed under the AGPL v3, you assign all right, title,  *
- *    and interest, including all copyrights, in and to your contributions   *
- *    to Rick Hadsall and Elwynor Technologies, and you must include these   *
- *    additional terms in your project's LICENSE file(s).                    *
- *                                                                           *
- * By contributing to this project, you agree to these terms.                *
- *                                                                           *
 ****************************************************************************/
 
 #include "gcomm.h"
 #include "majorbbs.h"
-#include "elwafk.h"
+#include "ezeafk.h"
 
 #define MAXTERMS 256                                            /* number of possible users */
 #define ON 1                                                    /* set "Busy" flag on */
 #define OFF 0                                                   /* set "Busy" flag off */
 
-VOID EXPORT init__elwafk( VOID );                               /* module initializer */
+VOID EXPORT init__ezeafk( VOID );                               /* module initializer */
 GBOOL afklog( VOID );                                           /* user log-on routine */
 GBOOL afkinput( VOID );                                         /* module user input handler */
 VOID clsafk( VOID );                                            /* BBS shutdown routine */
@@ -114,9 +95,9 @@ UCHAR dobusy[MAXTERMS];                                   /* 1 if turn user's "B
 CHAR *AFK_NAME="AFK";                                     /* the module name */
 CHAR *AFK_VERSION="1.5";                                  /* program version */
 
-VOID EXPORT init__elwafk( VOID )                   /* the module initialization routine */
+VOID EXPORT init__ezeafk( VOID )                   /* the module initialization routine */
 {
-  afkmbk=opnmsg("elwafk.mcv");
+  afkmbk=opnmsg("ezeafk.mcv");
 
   stzcpy(afkmod.descrp, stgopt(AFKLOC), MNMSIZ);
   afkstat=register_module(&afkmod);
@@ -133,7 +114,7 @@ VOID EXPORT init__elwafk( VOID )                   /* the module initialization 
   afklocation=stgopt(AFKLOC);
   togglebusy=ynopt(SETBUSY);
 
-  shocst(spr("ELW AFK v%s",AFK_VERSION),"(C) Copyright 2024 Elwynor Technologies - www.elwynor.com");
+  shocst(spr("AFK v%s",AFK_VERSION),"(C) Copyright 2024-2026 Elwynor Technologies - www.elwynor.com");
 }
 
 GBOOL afklog( VOID )                    /* user log-on routine */

@@ -1,5 +1,5 @@
 ###############################################################################
-#####               This makefile generates ELWAFK.DLL                   #####
+#####               This makefile generates EZEAFK.DLL                   #####
 ###############################################################################
 !include $(WGDEV)\src\gcrules.mak
 
@@ -8,17 +8,22 @@ DLLLIB =            \
      wgserver.lib   \
      galgsbl.lib
 
-OBJFILES =          \
-     elwafk.obj     
+!if $(OS) == WG2
+DLLLIB = $(DLLLIB) $(BORLAND)\lib\mathh.lib ${DOSEXT}\bc4\lib\phapi.lib
+MATHDLL = $(DOSEXT)\bc4\lib\fpdmy
+DEFILE = $(WGLIBDIR)\mathdef.def
+!endif
 
-elwafk.dll:         \
+OBJFILES =          \
+     ${TEMPDIR}\ezeafk.obj 
+
+ezeafk.dll:         \
      $(GCBUILD)     \
-     elwafk.h       \
      $(OBJFILES)    \
      $(DLLLIB)      \
      $(DEFILE)
      $(LINK) $(LIBCMD) @&&|
-$(PRODLL) $(OBJFILES)
+$(PRODLL) ${MATHDLL} $(OBJFILES)
 $(RUNDIR)\$&
 $(RUNDIR)\$&
 $(DLLLIB) $(LINKDLL)
